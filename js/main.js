@@ -1,0 +1,335 @@
+/**
+ * main.js
+ * Dashboard page logic: quotes, countdown, pomodoro, stats, theme toggle.
+ * Used by index.html
+ */
+
+import { getTheme, saveTheme, getAssignments, getExams } from './storage.js';
+import { daysUntil, showToast, launchConfetti } from './utils.js';
+
+// ================================================================
+// THEME
+// ================================================================
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const btn = document.getElementById('theme-toggle');
+  if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+
+function initTheme() {
+  const saved = getTheme();
+  applyTheme(saved);
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    saveTheme(next);
+  });
+}
+
+// ================================================================
+// HEADER SCROLL SHADOW
+// ================================================================
+function initHeaderScroll() {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive: true });
+}
+
+// ================================================================
+// MOBILE NAV
+// ================================================================
+function initMobileNav() {
+  const hamburger = document.querySelector('.hamburger');
+  const mobileNav  = document.querySelector('.mobile-nav');
+  if (!hamburger || !mobileNav) return;
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+  // Close on link click
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    });
+  });
+}
+
+// ================================================================
+// ACTIVE NAV LINK
+// ================================================================
+function initActiveNav() {
+  const currentPage = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-link').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+      link.classList.add('active');
+    }
+  });
+}
+
+// ================================================================
+// DAILY QUOTE
+// ================================================================
+async function initQuote() {
+  const textEl   = document.getElementById('quote-text');
+  const authorEl = document.getElementById('quote-author');
+  if (!textEl) return;
+
+  let quotes = [];
+
+  try {
+    const res = await fetch('data/quotes.json');
+    quotes = await res.json();
+  } catch {
+    quotes = [{ text: 'Keep going. Every step forward counts.', author: 'Unknown' }];
+  }
+
+  function showQuote(idx) {
+    if (!quotes.length) return;
+    const q = quotes[idx % quotes.length];
+    textEl.style.opacity = '0';
+    setTimeout(() => {
+      textEl.textContent = q.text;
+      authorEl.textContent = `— ${q.author}`;
+      textEl.style.opacity = '1';
+    }, 250);
+  }
+
+  // Pick a different quote each day
+  const dayIndex = Math.floor(Date.now() / 86400000);
+  let currentIdx = dayIndex % quotes.length;
+  showQuote(currentIdx);
+
+  document.getElementById('quote-refresh')?.addEventListener('click', () => {
+    currentIdx = (currentIdx + 1) % quotes.length;
+    showQuote(currentIdx);
+  });
+
+  textEl.style.transition = 'opacity 0.25s ease';
+}
+
+// ================================================================
+// EXAM COUNTDOWN
+// ================================================================
+function initCountdowns() {
+  const container = document.getElementById('countdown-list');
+  if (!container) return;
+
+  function render() {
+    const exams = getExams();
+    if (exams.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state" style="padding: var(--sp-8);">
+          <div class="empty-icon">📅</div>
+          <p>No exams added yet.<br>
+          <a href="planner.html">Add an exam →</a></p>
+        </div>`;
+      return;
+    }
+
+    // Sort by soonest first, filter past exams
+    const upcoming = exams
+      .map(e => ({ ...e, days: daysUntil(e.date) }))
+      .filter(e => e.days >= 0)
+      .sort((a, b) => a.days - b.days)
+      .slice(0, 5);
+
+    container.innerHTML = upcoming.map(exam => {
+      const urgency = exam.days <= 1 ? 'urgent' : exam.days <= 7 ? 'warning' : 'safe';
+      return `
+        <div class="countdown-item ${urgency}">
+          <div>
+            <div class="countdown-days">${exam.days}</div>
+            <div class="countdown-label">days</div>
+          </div>
+          <div class="countdown-info">
+            <div class="countdown-name">${exam.name}</div>
+            <div class="countdown-course">${exam.course}</div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  render();
+}
+
+// ================================================================
+// STATS
+// ================================================================
+function initStats() {
+  const assignments = getAssignments();
+  const total     = assignments.length;
+  const done      = assignments.filter(a => a.status === 'done').length;
+  const pending   = assignments.filter(a => a.status === 'pending').length;
+  const overdue   = assignments.filter(a => a.status !== 'done' && daysUntil(a.dueDate) < 0).length;
+
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('stat-total', total);
+  set('stat-done', done);
+  set('stat-pending', pending);
+  set('stat-overdue', overdue);
+}
+
+// ================================================================
+// POMODORO TIMER
+// ================================================================
+function initPomodoro() {
+  const timeEl      = document.getElementById('pomodoro-time');
+  const modeLabel   = document.getElementById('pomodoro-mode');
+  const startBtn    = document.getElementById('pomodoro-start');
+  const resetBtn    = document.getElementById('pomodoro-reset');
+  const progressEl  = document.getElementById('pomodoro-progress');
+  const dotsEl      = document.getElementById('pomodoro-dots');
+  if (!timeEl) return;
+
+  const STUDY_SECS = 25 * 60;
+  const BREAK_SECS = 5 * 60;
+  const CIRCUMFERENCE = 2 * Math.PI * 70; // r=70
+
+  if (progressEl) progressEl.style.strokeDasharray = CIRCUMFERENCE;
+
+  let remaining  = STUDY_SECS;
+  let isRunning  = false;
+  let isBreak    = false;
+  let interval   = null;
+  let sessions   = 0;
+
+  function updateDisplay() {
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    timeEl.textContent = `${m}:${s}`;
+
+    const total  = isBreak ? BREAK_SECS : STUDY_SECS;
+    const offset = CIRCUMFERENCE * (1 - remaining / total);
+    if (progressEl) {
+      progressEl.style.strokeDashoffset = offset;
+      progressEl.className = `pomodoro-progress${isBreak ? ' break' : ''}`;
+    }
+    if (modeLabel) modeLabel.textContent = isBreak ? '☕ Break' : '📚 Study';
+  }
+
+  function updateDots() {
+    if (!dotsEl) return;
+    dotsEl.innerHTML = Array.from({ length: 4 }, (_, i) =>
+      `<div class="session-dot${i < sessions ? ' completed' : ''}"></div>`
+    ).join('');
+  }
+
+  function tick() {
+    if (remaining <= 0) {
+      clearInterval(interval);
+      isRunning = false;
+      startBtn.textContent = '▶';
+
+      if (!isBreak) {
+        sessions = (sessions + 1) % 5;
+        updateDots();
+        showTimerCompleteModal('study');
+      } else {
+        showTimerCompleteModal('break');
+      }
+
+      isBreak = !isBreak;
+      remaining = isBreak ? BREAK_SECS : STUDY_SECS;
+      updateDisplay();
+      return;
+    }
+    remaining--;
+    updateDisplay();
+  }
+
+  startBtn?.addEventListener('click', () => {
+    if (isRunning) {
+      clearInterval(interval);
+      isRunning  = false;
+      startBtn.textContent = '▶';
+    } else {
+      interval   = setInterval(tick, 1000);
+      isRunning  = true;
+      startBtn.textContent = '⏸';
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    clearInterval(interval);
+    isRunning  = false;
+    isBreak    = false;
+    remaining  = STUDY_SECS;
+    startBtn.textContent = '▶';
+    updateDisplay();
+  });
+
+  updateDisplay();
+  updateDots();
+}
+
+// ================================================================
+// TIMER COMPLETE MODAL
+// ================================================================
+function showTimerCompleteModal(type) {
+  const overlay = document.getElementById('timer-modal');
+  const icon    = document.getElementById('timer-modal-icon');
+  const title   = document.getElementById('timer-modal-title');
+  const msg     = document.getElementById('timer-modal-msg');
+  if (!overlay) return;
+
+  if (type === 'study') {
+    if (icon)  icon.textContent = '🎉';
+    if (title) title.textContent = 'Session Complete!';
+    if (msg)   msg.textContent   = 'Great work! Time for a 5-minute break.';
+    launchConfetti(40);
+  } else {
+    if (icon)  icon.textContent = '💪';
+    if (title) title.textContent = 'Break Over!';
+    if (msg)   msg.textContent   = "Ready to dive back in? You've got this!";
+  }
+
+  overlay.classList.add('open');
+  document.getElementById('timer-modal-close')?.addEventListener('click', () => {
+    overlay.classList.remove('open');
+  }, { once: true });
+}
+
+// ================================================================
+// NEWSLETTER FOOTER FORM
+// ================================================================
+function initNewsletter() {
+  const form  = document.getElementById('newsletter-form');
+  const msgEl = document.getElementById('subscribe-msg');
+  if (!form) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const emailInput = form.querySelector('input[type="email"]');
+    const email = emailInput?.value.trim();
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (msgEl) { msgEl.style.color = 'var(--clr-danger)'; msgEl.textContent = 'Please enter a valid email.'; }
+      return;
+    }
+
+    import('./storage.js').then(({ saveNewsletterEmail }) => saveNewsletterEmail(email));
+    if (msgEl) { msgEl.style.color = 'var(--clr-success)'; msgEl.textContent = '✓ You\'re subscribed!'; }
+    if (emailInput) emailInput.value = '';
+    showToast('Subscribed to study tips! 📬', 'success');
+  });
+}
+
+// ================================================================
+// INIT
+// ================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  initHeaderScroll();
+  initMobileNav();
+  initActiveNav();
+  initQuote();
+  initCountdowns();
+  initStats();
+  initPomodoro();
+  initNewsletter();
+});

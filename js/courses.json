@@ -1,0 +1,87 @@
+{
+  "departments": [
+    {
+      "code": "WDD",
+      "name": "Web Design & Development",
+      "courses": [
+        { "code": "WDD 130", "name": "Web Fundamentals" },
+        { "code": "WDD 131", "name": "Dynamic Web Fundamentals" },
+        { "code": "WDD 231", "name": "Frontend Web Development I" },
+        { "code": "WDD 330", "name": "Web Frontend Development II" },
+        { "code": "WDD 430", "name": "Web Full-Stack Development" }
+      ]
+    },
+    {
+      "code": "CSE",
+      "name": "Computer Science & Engineering",
+      "courses": [
+        { "code": "CSE 110", "name": "Programming Building Blocks" },
+        { "code": "CSE 111", "name": "Programming with Functions" },
+        { "code": "CSE 210", "name": "Programming with Classes" },
+        { "code": "CSE 212", "name": "Programming with Data Structures" },
+        { "code": "CSE 222", "name": "Algorithm Design and Complexity" },
+        { "code": "CSE 340", "name": "Principles of Programming Languages" }
+      ]
+    },
+    {
+      "code": "CHEM",
+      "name": "Chemistry",
+      "courses": [
+        { "code": "CHEM 101", "name": "Fundamentals of Chemistry" },
+        { "code": "CHEM 106", "name": "Principles of Chemistry I" },
+        { "code": "CHEM 107", "name": "Principles of Chemistry II" },
+        { "code": "CHEM 221", "name": "Organic Chemistry I" },
+        { "code": "CHEM 222", "name": "Organic Chemistry II" }
+      ]
+    },
+    {
+      "code": "MATH",
+      "name": "Mathematics",
+      "courses": [
+        { "code": "MATH 108", "name": "College Algebra" },
+        { "code": "MATH 109", "name": "Pre-Calculus" },
+        { "code": "MATH 110", "name": "Calculus I" },
+        { "code": "MATH 111", "name": "Calculus II" },
+        { "code": "MATH 221", "name": "Calculus III" },
+        { "code": "MATH 290", "name": "Statistics" }
+      ]
+    },
+    {
+      "code": "ENGL",
+      "name": "English",
+      "courses": [
+        { "code": "ENGL 101", "name": "Writing and Reasoning" },
+        { "code": "ENGL 201", "name": "Writing and Research" },
+        { "code": "ENGL 321", "name": "Technical Writing" }
+      ]
+    },
+    {
+      "code": "FDREL",
+      "name": "Religious Education",
+      "courses": [
+        { "code": "FDREL 121", "name": "Book of Mormon" },
+        { "code": "FDREL 122", "name": "Book of Mormon II" },
+        { "code": "FDREL 211", "name": "New Testament" },
+        { "code": "FDREL 250", "name": "Foundations of the Restoration" }
+      ]
+    },
+    {
+      "code": "BUS",
+      "name": "Business",
+      "courses": [
+        { "code": "BUS 115", "name": "Accounting Fundamentals" },
+        { "code": "BUS 201", "name": "Financial Accounting" },
+        { "code": "BUS 302", "name": "Principles of Management" },
+        { "code": "BUS 410", "name": "Business Strategy" }
+      ]
+    }
+  ],
+  "gradePoints": {
+    "A+": 4.0, "A": 4.0, "A-": 3.7,
+    "B+": 3.3, "B": 3.0, "B-": 2.7,
+    "C+": 2.3, "C": 2.0, "C-": 1.7,
+    "D+": 1.3, "D": 1.0, "D-": 0.7,
+    "F":  0.0
+  },
+  "creditOptions": [1, 2, 3, 4, 5]
+}

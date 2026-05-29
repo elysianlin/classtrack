@@ -1,0 +1,111 @@
+/* ============================================
+   variables.css
+   Single source of truth for all design tokens
+   ============================================ */
+
+:root {
+  /* --- Brand Colors --- */
+  --clr-primary:       #2563eb;   /* electric blue */
+  --clr-primary-dark:  #1d4ed8;
+  --clr-primary-light: #93c5fd;
+  --clr-accent:        #f59e0b;   /* amber — energy, urgency */
+  --clr-accent-dark:   #d97706;
+  --clr-danger:        #ef4444;
+  --clr-danger-light:  #fca5a5;
+  --clr-success:       #22c55e;
+  --clr-success-light: #bbf7d0;
+  --clr-warning:       #f97316;
+
+  /* --- Neutrals (Light Mode) --- */
+  --clr-bg:            #f8faff;
+  --clr-surface:       #ffffff;
+  --clr-surface-2:     #f1f5fb;
+  --clr-border:        #d1daf0;
+  --clr-text:          #1e293b;
+  --clr-text-muted:    #64748b;
+  --clr-text-inverse:  #ffffff;
+
+  /* --- Priority Colors --- */
+  --clr-high:   #ef4444;
+  --clr-medium: #f97316;
+  --clr-low:    #22c55e;
+
+  /* --- Typography --- */
+  --font-display: 'Syne', sans-serif;      /* headings — geometric, modern */
+  --font-body:    'DM Sans', sans-serif;   /* body — clean, readable */
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --fs-xs:   0.75rem;
+  --fs-sm:   0.875rem;
+  --fs-base: 1rem;
+  --fs-md:   1.125rem;
+  --fs-lg:   1.25rem;
+  --fs-xl:   1.5rem;
+  --fs-2xl:  1.875rem;
+  --fs-3xl:  2.25rem;
+  --fs-4xl:  3rem;
+
+  --fw-normal:    400;
+  --fw-medium:    500;
+  --fw-semibold:  600;
+  --fw-bold:      700;
+  --fw-extrabold: 800;
+
+  --lh-tight:  1.2;
+  --lh-normal: 1.5;
+  --lh-loose:  1.75;
+
+  /* --- Spacing Scale --- */
+  --sp-1:  0.25rem;
+  --sp-2:  0.5rem;
+  --sp-3:  0.75rem;
+  --sp-4:  1rem;
+  --sp-5:  1.25rem;
+  --sp-6:  1.5rem;
+  --sp-8:  2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-20: 5rem;
+  --sp-24: 6rem;
+
+  /* --- Border Radius --- */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   20px;
+  --radius-full: 9999px;
+
+  /* --- Shadows --- */
+  --shadow-sm:  0 1px 3px rgba(37, 99, 235, 0.08);
+  --shadow-md:  0 4px 16px rgba(37, 99, 235, 0.12);
+  --shadow-lg:  0 8px 32px rgba(37, 99, 235, 0.18);
+  --shadow-xl:  0 16px 48px rgba(37, 99, 235, 0.22);
+
+  /* --- Transitions --- */
+  --transition-fast:   150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow:   400ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* --- Layout --- */
+  --max-width:       1280px;
+  --header-height:   68px;
+  --sidebar-width:   260px;
+}
+
+/* ============================================
+   Dark Mode Overrides
+   ============================================ */
+[data-theme="dark"] {
+  --clr-bg:         #0d1117;
+  --clr-surface:    #161b22;
+  --clr-surface-2:  #21262d;
+  --clr-border:     #30363d;
+  --clr-text:       #e6edf3;
+  --clr-text-muted: #8b949e;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.6);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.7);
+}
