@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Semester Survival Kit — Your academic command center for BYU-Idaho students.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
   <title>Dashboard | Semester Survival Kit</title>
 
   <!--
@@ -23,15 +24,23 @@
   <header class="site-header" role="banner">
     <div class="header-inner">
 
-      <a href="index.html" class="site-logo" aria-label="Semester Survival Kit home">
-        <div class="logo-icon" aria-hidden="true">📚</div>
+      <a href="../index.html" class="site-logo" aria-label="Semester Survival Kit home">
+        <div class="logo-icon" aria-hidden="true">
+          <i class="ti ti-notebook"></i>
+        </div>
         <span class="logo-text">Semester <span>Survival Kit</span></span>
       </a>
 
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html"   class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
-        <a href="planner.html" class="nav-link"><span class="nav-icon">📝</span> Planner</a>
-        <a href="gpa.html"     class="nav-link"><span class="nav-icon">📊</span> GPA</a>
+        <a href="index.html" class="nav-link">
+        <i class="ti ti-layout-dashboard nav-icon"></i> Dashboard
+        </a>
+        <a href="planner.html" class="nav-link">
+          <i class="ti ti-calendar-event nav-icon"></i> Planner
+        </a>
+        <a href="gpa.html" class="nav-link">
+          <i class="ti ti-report-analytics nav-icon"></i> GPA
+        </a>
       </nav>
 
       <div class="header-actions">
@@ -39,7 +48,9 @@
           <span>GPA</span>
           <span class="gpa-value" id="header-gpa">—</span>
         </div>
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <i class="ti ti-moon" id="theme-toggle-icon"></i>
+        </button>
       </div>
 
       <!-- Mobile hamburger -->
@@ -51,11 +62,16 @@
 
   <!-- Mobile nav drawer -->
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-    <a href="index.html"   class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
-    <a href="planner.html" class="nav-link"><span class="nav-icon">📝</span> Planner</a>
-    <a href="gpa.html"     class="nav-link"><span class="nav-icon">📊</span> GPA Calculator</a>
+      <a href="index.html" class="nav-link">
+        <i class="ti ti-layout-dashboard nav-icon"></i> Dashboard
+      </a>
+      <a href="planner.html" class="nav-link">
+        <i class="ti ti-calendar-event nav-icon"></i> Planner
+      </a>
+      <a href="gpa.html" class="nav-link">
+        <i class="ti ti-report-analytics nav-icon"></i> GPA
+      </a>
   </nav>
-
   <!-- ===== MAIN ===== -->
   <div class="page-wrapper">
     <main class="main-content" id="main-content">
@@ -74,22 +90,22 @@
       <!-- Stats row -->
       <div class="stats-grid fade-in-up">
         <div class="stat-card" style="--card-accent: var(--clr-primary)">
-          <div class="stat-icon">📋</div>
+          <div class="stat-icon"><i class="ti ti-list-details"></i></div>
           <div class="stat-value" id="stat-total">0</div>
           <div class="stat-label">Total Tasks</div>
         </div>
         <div class="stat-card" style="--card-accent: var(--clr-success)">
-          <div class="stat-icon">✅</div>
+          <div class="stat-icon"><i class="ti ti-circle-check"></i></div>
           <div class="stat-value" id="stat-done">0</div>
           <div class="stat-label">Completed</div>
         </div>
         <div class="stat-card" style="--card-accent: var(--clr-accent)">
-          <div class="stat-icon">⏳</div>
+          <div class="stat-icon"><i class="ti ti-hourglass-high"></i></div>
           <div class="stat-value" id="stat-pending">0</div>
           <div class="stat-label">Pending</div>
         </div>
         <div class="stat-card" style="--card-accent: var(--clr-danger)">
-          <div class="stat-icon">🔥</div>
+          <div class="stat-icon"><i class="ti ti-alert-triangle"></i></div>
           <div class="stat-value" id="stat-overdue">0</div>
           <div class="stat-label">Overdue</div>
         </div>
@@ -114,11 +130,13 @@
           <div class="card fade-in-up">
             <div class="flex items-center justify-between" style="margin-bottom: var(--sp-4)">
               <h2 style="font-size: var(--fs-xl)">Upcoming Assignments</h2>
-              <a href="planner.html" class="btn btn-ghost btn-sm">View all →</a>
+              <a href="planner.html" class="btn btn-ghost btn-sm" style="display: inline-flex; align-items: center; gap: var(--sp-1)">View all <i class="ti ti-arrow-right" style="font-size: 0.9rem; margin: 0"></i></a>
             </div>
             <div id="recent-assignments">
               <div class="empty-state">
-                <div class="empty-icon">📝</div>
+                <div class="empty-icon">
+                  <i class="ti ti-clipboard-list"></i>
+                </div>
                 <p>No assignments yet. <a href="planner.html">Add one →</a></p>
               </div>
             </div>
@@ -150,13 +168,18 @@
               </svg>
               <div class="pomodoro-time-text">
                 <div class="pomodoro-time" id="pomodoro-time" aria-live="polite">25:00</div>
-                <div class="pomodoro-mode-label" id="pomodoro-mode">📚 Study</div>
+                <div class="pomodoro-mode-label" id="pomodoro-mode">
+                  <i class="ti ti-book"></i> Study</div>
               </div>
             </div>
 
             <div class="pomodoro-controls">
-              <button class="btn btn-secondary btn-icon" id="pomodoro-reset" title="Reset">⏮</button>
-              <button class="btn btn-primary" id="pomodoro-start" style="min-width:80px">▶</button>
+              <button class="btn btn-secondary btn-icon" id="pomodoro-reset" title="Reset">
+                <i class="ti ti-player-skip-back"></i>
+              </button>
+              <button class="btn btn-primary" id="pomodoro-start" style="min-width:80px">
+                <i class="ti ti-player-play"></i>Start
+              </button>
             </div>
 
             <div class="pomodoro-sessions" id="pomodoro-dots" aria-label="Completed sessions"></div>
@@ -206,7 +229,7 @@
     </div>
     <div class="footer-bottom">
       <p class="footer-copyright">
-        &copy; <span id="footer-year"></span> <strong>Elysian Lin</strong> · WDD 231
+        &copy; <span id="footer-year"></span>  WDD 231
       </p>
       <div class="footer-meta">
         <span class="semester-tag">✦ Spring 2025</span>
@@ -218,7 +241,9 @@
   <!-- ===== TIMER COMPLETE MODAL ===== -->
   <div class="modal-overlay celebration-modal" id="timer-modal" role="dialog" aria-modal="true" aria-labelledby="timer-modal-title">
     <div class="modal" style="max-width:380px; text-align:center">
-      <div class="celebration-icon" id="timer-modal-icon">🎉</div>
+      <div class="celebration-icon" id="timer-modal-icon">
+        <i class="ti ti-confetti"></i>
+      </div>
       <h2 class="modal-title" id="timer-modal-title">Session Complete!</h2>
       <p style="margin: var(--sp-3) 0 var(--sp-6); color:var(--clr-text-muted)" id="timer-modal-msg"></p>
       <button class="btn btn-primary" id="timer-modal-close" style="width:100%">Got it!</button>
@@ -230,6 +255,8 @@
 
   <!-- Script (module so it can use import) -->
   <script type="module" src="js/main.js"></script>
+
+  
   <script type="module">
     // Inline supplementary dashboard logic
     import { getAssignments } from './js/storage.js';

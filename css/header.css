@@ -43,6 +43,7 @@
   flex-shrink: 0;
 }
 .logo-icon {
+  color:white;
   width: 36px;
   height: 36px;
   background: var(--clr-primary);

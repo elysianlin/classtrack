@@ -2,14 +2,14 @@
    variables.css
    Single source of truth for all design tokens
    ============================================ */
-
 :root {
   /* --- Brand Colors --- */
-  --clr-primary:       #2563eb;   /* electric blue */
-  --clr-primary-dark:  #1d4ed8;
-  --clr-primary-light: #93c5fd;
-  --clr-accent:        #f59e0b;   /* amber — energy, urgency */
-  --clr-accent-dark:   #d97706;
+  --clr-primary:       #134074;   /* navy blue */
+  --clr-primary-dark:  #0B2545;   /* deep navy */
+  --clr-primary-mid:   #13315C;   /* dark navy */
+  --clr-primary-light: #8DA9C4;   /* steel blue */
+  --clr-accent:        #8DA9C4;   /* steel blue — secondary accent */
+  --clr-accent-dark:   #134074;
   --clr-danger:        #ef4444;
   --clr-danger-light:  #fca5a5;
   --clr-success:       #22c55e;
@@ -17,13 +17,13 @@
   --clr-warning:       #f97316;
 
   /* --- Neutrals (Light Mode) --- */
-  --clr-bg:            #f8faff;
+  --clr-bg:            #EEF4ED;   /* off-white green tint */
   --clr-surface:       #ffffff;
-  --clr-surface-2:     #f1f5fb;
-  --clr-border:        #d1daf0;
-  --clr-text:          #1e293b;
-  --clr-text-muted:    #64748b;
-  --clr-text-inverse:  #ffffff;
+  --clr-surface-2:     #f4f8f7;
+  --clr-border:        #8DA9C4;   /* steel blue border */
+  --clr-text:          #0B2545;   /* deep navy text */
+  --clr-text-muted:    #13315C;
+  --clr-text-inverse:  #EEF4ED;
 
   /* --- Priority Colors --- */
   --clr-high:   #ef4444;
@@ -31,10 +31,9 @@
   --clr-low:    #22c55e;
 
   /* --- Typography --- */
-  --font-display: 'Syne', sans-serif;      /* headings — geometric, modern */
-  --font-body:    'DM Sans', sans-serif;   /* body — clean, readable */
+  --font-display: "Archivo Black", sans-serif;
+  --font-body:    'DM Sans', sans-serif;
   --font-mono:    'JetBrains Mono', monospace;
-
   --fs-xs:   0.75rem;
   --fs-sm:   0.875rem;
   --fs-base: 1rem;
@@ -44,13 +43,11 @@
   --fs-2xl:  1.875rem;
   --fs-3xl:  2.25rem;
   --fs-4xl:  3rem;
-
   --fw-normal:    400;
   --fw-medium:    500;
   --fw-semibold:  600;
   --fw-bold:      700;
   --fw-extrabold: 800;
-
   --lh-tight:  1.2;
   --lh-normal: 1.5;
   --lh-loose:  1.75;
@@ -77,10 +74,10 @@
   --radius-full: 9999px;
 
   /* --- Shadows --- */
-  --shadow-sm:  0 1px 3px rgba(37, 99, 235, 0.08);
-  --shadow-md:  0 4px 16px rgba(37, 99, 235, 0.12);
-  --shadow-lg:  0 8px 32px rgba(37, 99, 235, 0.18);
-  --shadow-xl:  0 16px 48px rgba(37, 99, 235, 0.22);
+  --shadow-sm:  0 1px 3px rgba(11, 37, 69, 0.10);
+  --shadow-md:  0 4px 16px rgba(11, 37, 69, 0.16);
+  --shadow-lg:  0 8px 32px rgba(11, 37, 69, 0.22);
+  --shadow-xl:  0 16px 48px rgba(11, 37, 69, 0.30);
 
   /* --- Transitions --- */
   --transition-fast:   150ms ease;
@@ -97,15 +94,14 @@
    Dark Mode Overrides
    ============================================ */
 [data-theme="dark"] {
-  --clr-bg:         #0d1117;
-  --clr-surface:    #161b22;
-  --clr-surface-2:  #21262d;
-  --clr-border:     #30363d;
-  --clr-text:       #e6edf3;
-  --clr-text-muted: #8b949e;
-
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
-  --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
-  --shadow-lg: 0 8px 32px rgba(0,0,0,0.6);
-  --shadow-xl: 0 16px 48px rgba(0,0,0,0.7);
+  --clr-bg:         #0B2545;   /* deep navy bg */
+  --clr-surface:    #13315C;   /* dark navy surface */
+  --clr-surface-2:  #134074;   /* navy surface-2 */
+  --clr-border:     #8DA9C4;   /* steel blue border */
+  --clr-text:       #EEF4ED;   /* off-white text */
+  --clr-text-muted: #8DA9C4;   /* steel blue muted */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.5);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.6);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.7);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.8);
 }

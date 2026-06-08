@@ -4,33 +4,56 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="GPA Calculator — compute your semester GPA from course grades and credits.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
   <title>GPA Calculator | Semester Survival Kit</title>
   <link rel="stylesheet" href="../css/main.css">
 </head>
 <body>
 
   <!-- ===== HEADER ===== -->
-  <header class="site-header" role="banner">
+<header class="site-header" role="banner">
     <div class="header-inner">
-      <a href="../index.html" class="site-logo">
-        <div class="logo-icon">📚</div>
+      <a href="../index.html" class="site-logo" aria-label="Semester Survival Kit home">
+        <div class="logo-icon" aria-hidden="true">
+          <i class="ti ti-notebook"></i>
+        </div>
         <span class="logo-text">Semester <span>Survival Kit</span></span>
       </a>
+
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="../index.html"        class="nav-link">🏠 Dashboard</a>
-        <a href="../planner.html"      class="nav-link">📝 Planner</a>
-        <a href="gpa.html"             class="nav-link">📊 GPA</a>
+        <a href="../index.html" class="nav-link">
+          <i class="ti ti-layout-dashboard nav-icon"></i> Dashboard
+        </a>
+        <a href="../planner.html" class="nav-link">
+          <i class="ti ti-calendar-event nav-icon"></i> Planner
+        </a>
+        <a href="gpa.html" class="nav-link">
+          <i class="ti ti-report-analytics nav-icon"></i> GPA
+        </a>
       </nav>
+
       <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <i class="ti ti-moon" id="theme-toggle-icon"></i>
+        </button>
       </div>
-      <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
-  <nav class="mobile-nav" id="mobile-nav">
-    <a href="../index.html"   class="nav-link">🏠 Dashboard</a>
-    <a href="../planner.html" class="nav-link">📝 Planner</a>
-    <a href="gpa.html"        class="nav-link">📊 GPA Calculator</a>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="../index.html" class="nav-link">
+      <i class="ti ti-layout-dashboard nav-icon"></i> Dashboard
+    </a>
+    <a href="../planner.html" class="nav-link">
+      <i class="ti ti-calendar-event nav-icon"></i> Planner
+    </a>
+    <a href="gpa.html" class="nav-link">
+      <i class="ti ti-report-analytics nav-icon"></i> GPA Calculator
+    </a>
   </nav>
 
   <!-- ===== MAIN ===== -->
@@ -146,7 +169,7 @@
   <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
     <div class="footer-bottom" style="max-width:var(--max-width); margin-inline:auto; padding:var(--sp-5) var(--sp-8)">
-      <p class="footer-copyright">&copy; <span id="footer-year"></span> <strong>Elysian Lin</strong> · WDD 231</p>
+      <p class="footer-copyright">&copy; <span id="footer-year"></span>WDD 231</p>
       <span class="semester-tag">✦ Spring 2025</span>
     </div>
   </footer>
@@ -158,8 +181,16 @@
     import { getTheme, saveTheme } from '../js/storage.js';
     const applyTheme = t => {
       document.documentElement.setAttribute('data-theme', t);
-      const b = document.getElementById('theme-toggle');
-      if (b) b.textContent = t === 'dark' ? '☀️' : '🌙';
+      const iconEl = document.getElementById('theme-toggle-icon');
+      
+      if (iconEl) {
+        // Dynamically update the class names for your vector icon
+        if (t === 'dark') {
+          iconEl.className = 'ti ti-sun';
+        } else {
+          iconEl.className = 'ti ti-moon';
+        }
+      }
     };
     applyTheme(getTheme());
     document.getElementById('theme-toggle')?.addEventListener('click', () => {

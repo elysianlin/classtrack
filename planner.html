@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Assignment Planner — manage all your tasks, deadlines, and exams in one place.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
   <title>Planner | Semester Survival Kit</title>
   <link rel="stylesheet" href="css/main.css">
 </head>
@@ -12,29 +13,50 @@
   <!-- ===== HEADER (shared) ===== -->
   <header class="site-header" role="banner">
     <div class="header-inner">
-      <a href="index.html" class="site-logo">
-        <div class="logo-icon">📚</div>
+      <a href="index.html" class="site-logo" aria-label="Semester Survival Kit home">
+        <div class="logo-icon" aria-hidden="true">
+          <i class="ti ti-notebook"></i>
+        </div>
         <span class="logo-text">Semester <span>Survival Kit</span></span>
       </a>
+
+      <!-- Desktop Navigation -->
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html"   class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
-        <a href="planner.html" class="nav-link"><span class="nav-icon">📝</span> Planner</a>
-        <a href="gpa.html"     class="nav-link"><span class="nav-icon">📊</span> GPA</a>
+        <a href="index.html" class="nav-link">
+          <i class="ti ti-layout-dashboard nav-icon"></i> Dashboard
+        </a>
+        <a href="planner.html" class="nav-link">
+          <i class="ti ti-calendar-event nav-icon"></i> Planner
+        </a>
+        <a href="gpa.html" class="nav-link">
+          <i class="ti ti-report-analytics nav-icon"></i> GPA
+        </a>
       </nav>
+
       <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <i class="ti ti-moon" id="theme-toggle-icon"></i>
+        </button>
       </div>
+
       <button class="hamburger" id="hamburger" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
-  <nav class="mobile-nav" id="mobile-nav">
-    <a href="index.html"   class="nav-link">🏠 Dashboard</a>
-    <a href="planner.html" class="nav-link">📝 Planner</a>
-    <a href="gpa.html"     class="nav-link">📊 GPA Calculator</a>
-  </nav>
 
+  <!-- Mobile Nav Drawer -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html" class="nav-link">
+      <i class="ti ti-layout-dashboard nav-icon"></i> Dashboard
+    </a>
+    <a href="planner.html" class="nav-link">
+      <i class="ti ti-calendar-event nav-icon"></i> Planner
+    </a>
+    <a href="gpa.html" class="nav-link">
+      <i class="ti ti-report-analytics nav-icon"></i> GPA Calculator
+    </a>
+  </nav>
   <!-- ===== MAIN ===== -->
   <div class="page-wrapper">
     <main class="main-content">
@@ -42,22 +64,22 @@
       <!-- Stats strip -->
       <div class="stats-grid fade-in-up" style="margin-bottom: var(--sp-6)">
         <div class="stat-card" style="--card-accent:var(--clr-primary)">
-          <div class="stat-icon">📋</div>
+          <div class="stat-icon"><i class="ti ti-list-details"></i></div>
           <div class="stat-value" id="stat-total">0</div>
           <div class="stat-label">Total</div>
         </div>
         <div class="stat-card" style="--card-accent:var(--clr-success)">
-          <div class="stat-icon">✅</div>
+          <div class="stat-icon"><i class="ti ti-circle-check"></i></div>
           <div class="stat-value" id="stat-done">0</div>
           <div class="stat-label">Done</div>
         </div>
         <div class="stat-card" style="--card-accent:var(--clr-accent)">
-          <div class="stat-icon">⏳</div>
+          <div class="stat-icon"><i class="ti ti-hourglass-high"></i></div>
           <div class="stat-value" id="stat-pending">0</div>
           <div class="stat-label">Pending</div>
         </div>
         <div class="stat-card" style="--card-accent:var(--clr-danger)">
-          <div class="stat-icon">🔥</div>
+          <div class="stat-icon"><i class="ti ti-alert-triangle"></i></div>
           <div class="stat-value" id="stat-overdue">0</div>
           <div class="stat-label">Overdue</div>
         </div>
@@ -122,7 +144,9 @@
 
       <!-- Exam Section -->
       <section id="exams" style="margin-top: var(--sp-10)" class="fade-in-up">
-        <h2 style="font-size:var(--fs-xl); margin-bottom:var(--sp-4)">📅 Exam Countdown</h2>
+        <h2 style="font-size:var(--fs-xl); margin-bottom:var(--sp-4); display: inline-flex; align-items: center; gap: var(--sp-2)">
+          <i class="ti ti-calendar-due" style="color: var(--clr-primary)"></i> Exam Countdown
+        </h2>
         <div style="display:grid; grid-template-columns:1fr 320px; gap:var(--sp-6); align-items:start">
 
           <!-- Existing exams -->
@@ -161,7 +185,7 @@
   <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
     <div class="footer-bottom" style="max-width:var(--max-width); margin-inline:auto; padding:var(--sp-5) var(--sp-8)">
-      <p class="footer-copyright">&copy; <span id="footer-year"></span> <strong>Elysian Lin</strong> · WDD 231</p>
+      <p class="footer-copyright">&copy; <span id="footer-year"></span>WDD 231</p>
       <span class="semester-tag">✦ Spring 2025</span>
     </div>
   </footer>
@@ -211,14 +235,13 @@
             <span class="form-error" id="err-priority" aria-live="polite"></span>
           </div>
 
-          <!-- Status — full width -->
           <div class="form-group full">
             <label for="f-status">Status <span aria-hidden="true" style="color:var(--clr-danger)">*</span></label>
             <select id="f-status" required>
               <option value="">Select status…</option>
-              <option value="pending">⏳ Pending</option>
-              <option value="in-progress">🔄 In Progress</option>
-              <option value="done">✅ Done</option>
+              <option value="pending">○ Pending</option>
+              <option value="in-progress">→ In Progress</option>
+              <option value="done">✓ Done</option>
             </select>
             <span class="form-error" id="err-status" aria-live="polite"></span>
           </div>
@@ -240,8 +263,16 @@
     import { getTheme, saveTheme } from './js/storage.js';
     const applyTheme = t => {
       document.documentElement.setAttribute('data-theme', t);
-      const b = document.getElementById('theme-toggle');
-      if (b) b.textContent = t === 'dark' ? '☀️' : '🌙';
+      const iconEl = document.getElementById('theme-toggle-icon');
+      
+      if (iconEl) {
+        // Dynamically update the class names for your vector icon
+        if (t === 'dark') {
+          iconEl.className = 'ti ti-sun';
+        } else {
+          iconEl.className = 'ti ti-moon';
+        }
+      }
     };
     applyTheme(getTheme());
     document.getElementById('theme-toggle')?.addEventListener('click', () => {

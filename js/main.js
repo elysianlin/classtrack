@@ -12,8 +12,17 @@ import { daysUntil, showToast, launchConfetti } from './utils.js';
 // ================================================================
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
-  const btn = document.getElementById('theme-toggle');
-  if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+  
+  // Target the icon element directly using its specific ID
+  const iconEl = document.getElementById('theme-toggle-icon');
+  if (iconEl) {
+    // Dynamically swap the structural Tabler Icon classes
+    if (theme === 'dark') {
+      iconEl.className = 'ti ti-sun';
+    } else {
+      iconEl.className = 'ti ti-moon';
+    }
+  }
 }
 
 function initTheme() {
@@ -119,14 +128,18 @@ function initCountdowns() {
   const container = document.getElementById('countdown-list');
   if (!container) return;
 
-  function render() {
+function render() {
     const exams = getExams();
     if (exams.length === 0) {
       container.innerHTML = `
         <div class="empty-state" style="padding: var(--sp-8);">
-          <div class="empty-icon">📅</div>
+          <div class="empty-icon">
+            <i class="ti ti-calendar-off"></i>
+          </div>
           <p>No exams added yet.<br>
-          <a href="planner.html">Add an exam →</a></p>
+          <a href="planner.html" style="display: inline-flex; align-items: center; gap: 4px; margin-top: var(--sp-1)">
+            Add an exam <i class="ti ti-arrow-right" style="font-size: 0.9rem; margin: 0"></i>
+          </a></p>
         </div>`;
       return;
     }
@@ -142,7 +155,7 @@ function initCountdowns() {
       const urgency = exam.days <= 1 ? 'urgent' : exam.days <= 7 ? 'warning' : 'safe';
       return `
         <div class="countdown-item ${urgency}">
-          <div>
+          <div style="text-align: center; min-width: 50px;">
             <div class="countdown-days">${exam.days}</div>
             <div class="countdown-label">days</div>
           </div>
@@ -209,7 +222,15 @@ function initPomodoro() {
       progressEl.style.strokeDashoffset = offset;
       progressEl.className = `pomodoro-progress${isBreak ? ' break' : ''}`;
     }
-    if (modeLabel) modeLabel.textContent = isBreak ? '☕ Break' : '📚 Study';
+    
+    // Dynamically inject vector icon classes alongside text states
+    if (modeLabel) {
+      if (isBreak) {
+        modeLabel.innerHTML = `<i class="ti ti-cup"></i> Break`;
+      } else {
+        modeLabel.innerHTML = `<i class="ti ti-book"></i> Study`;
+      }
+    }
   }
 
   function updateDots() {
@@ -223,7 +244,7 @@ function initPomodoro() {
     if (remaining <= 0) {
       clearInterval(interval);
       isRunning = false;
-      startBtn.textContent = '▶';
+      startBtn.innerHTML = `<i class="ti ti-player-play"></i> Start`;
 
       if (!isBreak) {
         sessions = (sessions + 1) % 5;
@@ -243,15 +264,17 @@ function initPomodoro() {
   }
 
   startBtn?.addEventListener('click', () => {
-    if (isRunning) {
-      clearInterval(interval);
-      isRunning  = false;
-      startBtn.textContent = '▶';
-    } else {
-      interval   = setInterval(tick, 1000);
-      isRunning  = true;
-      startBtn.textContent = '⏸';
-    }
+  if (isRunning) {
+    clearInterval(interval);
+    isRunning  = false;
+    // Upgraded to vector icon + text label state
+    startBtn.innerHTML = `<i class="ti ti-player-play"></i> Start`;
+  } else {
+    interval   = setInterval(tick, 1000);
+    isRunning  = true;
+    // Upgraded to vector icon + text label state
+    startBtn.innerHTML = `<i class="ti ti-player-pause"></i> Pause`;
+  }
   });
 
   resetBtn?.addEventListener('click', () => {
@@ -278,12 +301,14 @@ function showTimerCompleteModal(type) {
   if (!overlay) return;
 
   if (type === 'study') {
-    if (icon)  icon.textContent = '🎉';
+    // Upgraded to celebratory confetti vectors
+    if (icon)  icon.innerHTML = `<i class="ti ti-confetti"></i>`;
     if (title) title.textContent = 'Session Complete!';
     if (msg)   msg.textContent   = 'Great work! Time for a 5-minute break.';
     launchConfetti(40);
   } else {
-    if (icon)  icon.textContent = '💪';
+    // Upgraded to a strength/focus barbell or armchair vector instead of the muscle emoji
+    if (icon)  icon.innerHTML = `<i class="ti ti-barbell"></i>`;
     if (title) title.textContent = 'Break Over!';
     if (msg)   msg.textContent   = "Ready to dive back in? You've got this!";
   }
@@ -315,7 +340,7 @@ function initNewsletter() {
     import('./storage.js').then(({ saveNewsletterEmail }) => saveNewsletterEmail(email));
     if (msgEl) { msgEl.style.color = 'var(--clr-success)'; msgEl.textContent = '✓ You\'re subscribed!'; }
     if (emailInput) emailInput.value = '';
-    showToast('Subscribed to study tips! 📬', 'success');
+    showToast('Subscribed to study tips!', 'success');
   });
 }
 

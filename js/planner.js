@@ -51,10 +51,14 @@ function renderTable() {
   const rows = getFiltered();
   if (rows.length === 0) {
     tbody.innerHTML = `
-      <tr><td colspan="6">
-        <div class="empty-state">
-          <div class="empty-icon">📝</div>
-          <p>No assignments found. <button class="btn btn-primary btn-sm" id="empty-add-btn">+ Add one</button></p>
+      <tr><td colspan="7"> <div class="empty-state">
+          <div class="empty-icon">
+            <i class="ti ti-notes-off"></i>
+          </div>
+          <p style="margin-bottom: var(--sp-3)">No assignments found.</p>
+          <button class="btn btn-primary btn-sm" id="empty-add-btn" style="display: inline-flex; align-items: center; gap: var(--sp-1); margin-inline: auto;">
+            <i class="ti ti-plus" style="font-size: 0.9rem; margin: 0"></i> Add one
+          </button>
         </div>
       </td></tr>`;
     document.getElementById('empty-add-btn')?.addEventListener('click', openAddModal);
@@ -87,8 +91,12 @@ function renderTable() {
         <td><span class="badge badge-${a.status === 'done' ? 'done' : 'pending'}">${statusLabel(a.status)}</span></td>
         <td>
           <div class="row-actions">
-            <button class="btn btn-ghost btn-icon edit-btn" data-id="${a.id}" title="Edit">✏️</button>
-            <button class="btn btn-ghost btn-icon delete-btn" data-id="${a.id}" title="Delete">🗑️</button>
+            <button class="btn btn-ghost btn-icon edit-btn" data-id="${a.id}" title="Edit" aria-label="Edit assignment">
+              <i class="ti ti-pencil"></i>
+            </button>
+            <button class="btn btn-ghost btn-icon delete-btn" data-id="${a.id}" title="Delete" aria-label="Delete assignment" style="color: var(--clr-danger);">
+              <i class="ti ti-trash"></i>
+            </button>
           </div>
         </td>
       </tr>`;
@@ -186,7 +194,7 @@ function handleComplete(e) {
     completeAssignment(id);
     assignments = getAssignments();
     if (a.priority === 'high') launchConfetti(50);
-    showToast(`✅ "${a.taskName}" marked complete!`, 'success');
+    showToast(`"${a.taskName}" marked complete!`, 'success');
   } else {
     a.status = 'pending';
     delete a.completedAt;
@@ -299,7 +307,7 @@ function handleFormSubmit(e) {
   renderTable();
   updateStats();
   closeModal();
-  showToast(editingId ? '✏️ Assignment updated!' : '✅ Assignment added!', 'success');
+  showToast(editingId ? '✏️ Assignment updated!' : `"${assignment.taskName}" Assignment added!`, 'success');
 }
 
 // ================================================================
@@ -336,7 +344,9 @@ function renderExams() {
         <div class="countdown-name">${escHtml(e.name)}</div>
         <div class="countdown-course">${escHtml(e.course)} — ${formatDate(e.date)}</div>
       </div>
-      <button class="btn btn-ghost btn-icon btn-sm delete-exam-btn" data-id="${e.id}">🗑️</button>
+      <button class="btn btn-ghost btn-icon btn-sm delete-exam-btn" data-id="${e.id}">
+        <i class="ti ti-trash"></i>
+      </button>
     </div>`).join('');
 
   container.querySelectorAll('.delete-exam-btn').forEach(btn => {
